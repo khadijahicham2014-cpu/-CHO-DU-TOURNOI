@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>إدارة المركز الإعلامي</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #1a1c20;
+            --accent: #c0392b;
+            --bg: #f4f7f6;
+        }
+
+        body { font-family: 'Cairo', sans-serif; background: var(--bg); margin: 0; padding: 20px; }
+
+        .admin-box {
+            max-width: 800px; margin: 0 auto; background: white;
+            border-radius: 20px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 1px solid #ddd;
+        }
+
+        header {
+            background: var(--dark); color: white; padding: 30px;
+            text-align: center; border-bottom: 5px solid var(--gold);
+        }
+
+        .form-content { padding: 40px; }
+
+        .section-title {
+            display: flex; align-items: center; gap: 10px;
+            color: var(--dark); border-bottom: 2px solid #eee;
+            padding-bottom: 10px; margin-bottom: 25px; font-weight: 900;
+        }
+
+        .input-group { margin-bottom: 25px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #555; }
+
+        input, textarea {
+            width: 100%; padding: 12px 15px; border: 2px solid #eee;
+            border-radius: 10px; font-family: 'Cairo'; font-size: 15px;
+            transition: 0.3s; box-sizing: border-box;
+        }
+
+        input:focus, textarea:focus { border-color: var(--gold); outline: none; background: #fffdf5; }
+
+        .btn-action {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            width: 100%; background: var(--dark); color: white; border: none;
+            padding: 18px; border-radius: 12px; font-size: 18px; font-weight: 900;
+            cursor: pointer; transition: 0.3s; margin-top: 20px;
+        }
+
+        .btn-action:hover { background: var(--gold); color: var(--dark); transform: translateY(-3px); }
+
+        .success-toast {
+            display: none; position: fixed; bottom: 20px; right: 20px;
+            background: #27ae60; color: white; padding: 15px 30px;
+            border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+        .back-link { text-align: center; margin-top: 20px; }
+        .back-link a { color: var(--dark); text-decoration: none; font-size: 14px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="admin-box">
+    <header>
+        <h1><i class="fas fa-tools"></i> غرفة تحكم المذيع</h1>
+        <p>قم بتحديث أخبار البطولة والبث الصوتي من هنا</p>
+    </header>
+
+    <div class="form-content">
+        <div class="section-title">
+            <i class="fas fa-bolt" style="color: var(--accent);"></i>
+            <span>تحديث الشريط العاجل</span>
+        </div>
+        <div class="input-group">
+            <label>الخبر العاجل الجديد:</label>
+            <input type="text" id="breakingAr" placeholder="مثال: هدف قاتل في اللحظات الأخيرة لفريق...">
+        </div>
+
+        <div class="section-title">
+            <i class="fas fa-newspaper" style="color: var(--gold);"></i>
+            <span>الخبر الرئيسي في الصحيفة</span>
+        </div>
+        <div class="input-group">
+            <label>عنوان المقال:</label>
+            <input type="text" id="newsTitleAr" placeholder="أدخل العنوان المثير هنا...">
+        </div>
+        <div class="input-group">
+            <label>وصف وتفاصيل الخبر:</label>
+            <textarea id="newsContentAr" rows="4" placeholder="اكتب القصة الكاملة للخبر..."></textarea>
+        </div>
+
+        <div class="section-title">
+            <i class="fas fa-microphone-alt" style="color: #2980b9;"></i>
+            <span>البث الصوتي (إذاعة البطولة)</span>
+        </div>
+        <div class="input-group">
+            <label>رابط ملف الـ MP3:</label>
+            <input type="text" id="radioUrl" placeholder="https://example.com/interview.mp3">
+            <small style="color: #888;">يمكنك رفع الملف على أي موقع استضافة ووضع الرابط هنا.</small>
+        </div>
+
+        <button class="btn-action" onclick="publishData()">
+            <i class="fas fa-paper-plane"></i>
+            نشر التحديثات للجمهور فوراً
+        </button>
+    </div>
+</div>
+
+<div class="back-link">
+    <a href="index.html"><i class="fas fa-arrow-right"></i> العودة للمركز الإعلامي</a>
+</div>
+
+<div id="toast" class="success-toast">
+    <i class="fas fa-check-circle"></i> تم النشر بنجاح!
+</div>
+
+<script>
+    function publishData() {
+        const data = {
+            breakingAr: document.getElementById('breakingAr').value,
+            newsTitleAr: document.getElementById('newsTitleAr').value,
+            newsContentAr: document.getElementById('newsContentAr').value,
+            radioUrl: document.getElementById('radioUrl').value
+        };
+
+        // حفظ البيانات في ذاكرة المتصفح المشتركة
+        localStorage.setItem('tournamentData', JSON.stringify(data));
+
+        // إظهار رسالة النجاح
+        const toast = document.getElementById('toast');
+        toast.style.display = 'block';
+        setTimeout(() => {
+            toast.style.display = 'none';
+        }, 3000);
+    }
+
+    // تعبئة البيانات الموجودة مسبقاً عند فتح الصفحة
+    window.onload = function() {
+        const current = JSON.parse(localStorage.getItem('tournamentData'));
+        if(current) {
+            document.getElementById('breakingAr').value = current.breakingAr || '';
+            document.getElementById('newsTitleAr').value = current.newsTitleAr || '';
+            document.getElementById('newsContentAr').value = current.newsContentAr || '';
+            document.getElementById('radioUrl').value = current.radioUrl || '';
+        }
+    }
+</script>
+
+</body>
+</html>

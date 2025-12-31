@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>المركز الإعلامي - البطولة الاحترافية</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&family=Noto+Kufi+Arabic:wght@700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold-gradient: linear-gradient(135deg, #d4af37, #f1c40f);
+            --dark-gradient: linear-gradient(135deg, #1a1c20, #2c3e50);
+            --glass: rgba(255, 255, 255, 0.95);
+            --accent: #c0392b;
+        }
+
+        body { font-family: 'Cairo', sans-serif; background: #f0f2f5; margin: 0; padding: 0; color: #333; transition: 0.3s; }
+
+        /* زر تبديل اللغة */
+        .lang-switch { position: fixed; top: 10px; left: 10px; z-index: 2000; }
+        .btn-lang {
+            background: var(--dark-gradient); color: white; border: 2px solid #d4af37;
+            padding: 5px 15px; border-radius: 20px; cursor: pointer; font-weight: bold;
+        }
+
+        /* شريط الأخبار العاجلة */
+        .breaking-news {
+            background: #fff; border-bottom: 2px solid var(--accent);
+            padding: 10px; display: flex; align-items: center; position: sticky; top: 0; z-index: 1000;
+        }
+        .breaking-label { background: var(--accent); color: white; padding: 5px 15px; border-radius: 5px; font-weight: 900; margin-left: 15px; }
+        
+        header {
+            background: var(--dark-gradient); color: white; padding: 40px 20px;
+            text-align: center; border-bottom: 5px solid #d4af37;
+        }
+        header h1 { font-family: 'Noto Kufi Arabic', sans-serif; font-size: 2.5rem; margin: 0; letter-spacing: 2px; }
+
+        .media-grid {
+            display: grid; grid-template-columns: 1fr 3fr 1fr;
+            gap: 20px; padding: 30px; max-width: 1400px; margin: 0 auto;
+        }
+
+        .glass-card {
+            background: var(--glass); border-radius: 15px; padding: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.05); border: 1px solid rgba(255,255,255,0.18);
+        }
+
+        .radio-box { text-align: center; background: var(--dark-gradient); color: white; border-radius: 15px; padding: 25px; }
+        .pulse-icon { font-size: 50px; color: #f1c40f; margin-bottom: 15px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+        .news-article { position: relative; overflow: hidden; border-radius: 15px; margin-bottom: 20px; cursor: pointer; }
+        .news-article img { width: 100%; height: 400px; object-fit: cover; transition: 0.5s; }
+        .news-article:hover img { transform: scale(1.05); }
+        .article-overlay {
+            position: absolute; bottom: 0; right: 0; left: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 30px; color: white;
+        }
+
+        .sponsor-box { text-align: center; border: 2px dashed #d4af37; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
+        .sponsor-label { font-size: 10px; text-transform: uppercase; color: #999; margin-bottom: 10px; display: block; }
+        
+        .fab-add {
+            position: fixed; bottom: 30px; left: 30px;
+            background: var(--gold-gradient); width: 60px; height: 60px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2); cursor: pointer; color: #000; font-size: 24px;
+        }
+
+        [lang="fr"] { font-family: 'Poppins', sans-serif; }
+        [lang="fr"] .breaking-label { margin-left: 0; margin-right: 15px; }
+
+        @media (max-width: 1000px) { .media-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body id="mainBody">
+
+<div class="lang-switch">
+    <button class="btn-lang" onclick="toggleLang()">Français</button>
+</div>
+
+<div class="breaking-news">
+    <span class="breaking-label" data-ar="عاجل" data-fr="FLASH">عاجل</span>
+    <marquee id="marqueeText" data-ar="اللجنة المنظمة ترحب بجميع المشاركين في البطولة.." data-fr="Le comité souhaite la bienvenue à tous les participants..">اللجنة المنظمة ترحب بجميع المشاركين في البطولة..</marquee>
+</div>
+
+<header>
+    <h1 data-ar="صَوْت وَصَدَى البُطُولَة" data-fr="ÉCHO DU TOURNOI">صَوْت وَصَدَى البُطُولَة</h1>
+    <p data-ar="المنصة الإعلامية الرسمية | 2025" data-fr="Plateforme Média Officielle | 2025">المنصة الإعلامية الرسمية | 2025</p>
+</header>
+
+<div class="media-grid">
+    <aside>
+        <div class="radio-box glass-card">
+            <i class="fas fa-satellite-dish pulse-icon"></i>
+            <h3 data-ar="إذاعة البطولة 📻" data-fr="Radio Live 📻">إذاعة البطولة 📻</h3>
+            <p id="radioSub" style="font-size: 12px; color: #bdc3c7;" data-ar="بث اللقاءات الحصرية" data-fr="Interviews en direct">بث اللقاءات الحصرية</p>
+            <audio id="player" controls style="width: 100%; margin-top: 10px; height: 30px;">
+                <source src="" type="audio/mpeg">
+            </audio>
+        </div>
+        
+        <div class="glass-card" style="margin-top:20px;">
+            <h4 data-ar="لقاءات مسجلة 🎙️" data-fr="Interviews 🎙️">لقاءات مسجلة 🎙️</h4>
+            <ul style="list-style: none; padding:0; font-size: 14px;">
+                <li style="padding:10px 0; border-bottom:1px solid #eee;"><i class="fas fa-play-circle"></i> <span data-ar="كلمة الافتتاح" data-fr="Mot d'ouverture">كلمة الافتتاح</span></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main>
+        <div class="news-article" id="mainNewsCard">
+            <img id="mainNewsImg" src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1000&q=80">
+            <div class="article-overlay">
+                <span style="background:var(--accent); padding:5px 10px; font-size:12px; border-radius:3px;" data-ar="الخبر الرئيسي" data-fr="A la une">الخبر الرئيسي</span>
+                <h2 id="mainTitle" data-ar="مرحبًا بكم في النسخة الجديدة للبطولة" data-fr="Bienvenue à la nouvelle édition du tournoi">مرحبًا بكم في النسخة الجديدة للبطولة</h2>
+                <p id="mainDesc" data-ar="تابعوا هنا آخر الأخبار والنتائج الحصرية.." data-fr="Suivez ici les dernières nouvelles et résultats..">تابعوا هنا آخر الأخبار والنتائج الحصرية..</p>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h3 data-ar="أخبار وتقارير 📰" data-fr="Articles 📰">أخبار وتقارير 📰</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <img src="https://via.placeholder.com/300x150" style="width:100%; border-radius:10px;">
+                    <h4 data-ar="تغطية الملاعب" data-fr="Couverture des stades">تغطية الملاعب</h4>
+                </div>
+                <div>
+                    <img src="https://via.placeholder.com/300x150" style="width:100%; border-radius:10px;">
+                    <h4 data-ar="أجواء المنافسة" data-fr="Ambiance de match">أجواء المنافسة</h4>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <aside>
+        <div class="glass-card sponsor-box">
+            <span class="sponsor-label" data-ar="الراعي الماسي" data-fr="Sponsor Diamant">الراعي الماسي</span>
+            <img src="https://via.placeholder.com/150x80?text=SPONSOR" style="width:100%;">
+        </div>
+        <div class="glass-card" style="background: var(--gold-gradient); text-align: center;">
+            <h4 data-ar="أعلن معنا 📢" data-fr="Publicité 📢">أعلن معنا 📢</h4>
+            <a href="#" style="text-decoration:none; color:black; font-weight:bold;">WhatsApp <i class="fab fa-whatsapp"></i></a>
+        </div>
+    </aside>
+</div>
+
+<div class="fab-add" onclick="window.location.href='admin.html'">
+    <i class="fas fa-cog"></i>
+</div>
+
+<script>
+    // 1. نظام تبديل اللغة
+    function toggleLang() {
+        const html = document.documentElement;
+        const btn = document.querySelector('.btn-lang');
+        if (html.lang === 'ar') {
+            html.lang = 'fr'; html.dir = 'ltr'; btn.innerText = 'العربية';
+        } else {
+            html.lang = 'ar'; html.dir = 'rtl'; btn.innerText = 'Français';
+        }
+        const newLang = html.lang;
+        document.querySelectorAll('[data-' + newLang + ']').forEach(el => {
+            el.innerText = el.getAttribute('data-' + newLang);
+        });
+    }
+
+    // 2. كود استقبال البيانات من لوحة التحكم (الربط)
+    window.onload = function() {
+        const savedData = JSON.parse(localStorage.getItem('tournamentData'));
+        if (savedData) {
+            if(savedData.breakingAr) document.getElementById('marqueeText').innerText = savedData.breakingAr;
+            if(savedData.newsTitleAr) document.getElementById('mainTitle').innerText = savedData.newsTitleAr;
+            if(savedData.newsContentAr) document.getElementById('mainDesc').innerText = savedData.newsContentAr;
+            if(savedData.radioUrl) {
+                const audio = document.getElementById('player');
+                audio.src = savedData.radioUrl;
+                audio.load();
+            }
+        }
+    };
+</script>
+</body>
+</html>
